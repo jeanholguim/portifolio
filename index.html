@@ -235,7 +235,22 @@ html.js .proj.on .mini i{transform:scaleY(1)}
  </div>
 </div></section>
 </main>
-<footer><div class="wrap">© 2026 Jean Holguim · Manaus, AM</div></footer>
+<footer><div class="wrap">© 2026 Jean Holguim · Manaus, AM<span class="visits"> · Total de acessos: <b id="acessos" aria-live="polite">…</b></span></div></footer>
+<script>
+(function(){
+ var el=document.getElementById('acessos');if(!el)return;
+ var base='https://api.counterapi.dev/v1/jeanholguim-portfolio/acessos/',seen=false;
+ try{seen=sessionStorage.getItem('acesso-contado')==='1'}catch(e){}
+ fetch(base+(seen?'':'up'))
+  .then(function(r){return r.json()})
+  .then(function(d){
+   if(typeof d.count!=='number')throw 0;
+   el.textContent=d.count.toLocaleString('pt-BR');
+   try{sessionStorage.setItem('acesso-contado','1')}catch(e){}
+  })
+  .catch(function(){el.textContent='indisponível'});
+})();
+</script>
 <script>
 (function(){
  var b=document.getElementById('tema'),r=document.documentElement;
